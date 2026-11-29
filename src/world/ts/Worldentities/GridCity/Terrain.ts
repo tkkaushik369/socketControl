@@ -443,6 +443,9 @@ export class Terrain extends THREE.Object3D {
 		}
 
 		pos.needsUpdate = true
+		g.computeVertexNormals();
+		g.computeBoundingBox();
+		g.computeBoundingSphere();
 	}
 
 	private updateRoads(update: boolean = false) {

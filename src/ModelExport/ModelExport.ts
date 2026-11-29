@@ -106,7 +106,7 @@ async function exportThreeObject(
 
 	switch (fileType.toLowerCase()) {
 		case 'json': {
-			const json = (object as THREE.Object3D).toJSON()
+			const json = object.toJSON()
 
 			await fs.writeFile(filename, JSON.stringify(json, null, 2), 'utf8')
 
@@ -246,11 +246,11 @@ async function main(): Promise<void> {
 				case 'Grid City':
 				case 'Grid World': {
 					if (mn.mapCaller instanceof BaseScene) {
-						await exportThreeObject(
-							await mn.mapCaller.getScene().scene,
-							'json',
-							path.join(outputDir, map_config[k].name, `${mn.subName}.glb.json`)
-						)
+						// await exportThreeObject(
+						// 	await mn.mapCaller.getScene().scene,
+						// 	'json',
+						// 	path.join(outputDir, map_config[k].name, `${mn.subName}.glb.json`)
+						// )
 						await exportThreeObject(
 							await mn.mapCaller.getScene().scene,
 							'glb',
@@ -268,7 +268,7 @@ async function main(): Promise<void> {
 			switch (map_config[k].name) {
 				case 'example': {
 					if (mn.objCaller instanceof BaseScene) {
-						await exportThreeObject(await (mn.objCaller.getScene()).scene, 'json', path.join(outputDir, map_config[k].name, `example_${mn.type}.glb.json`))
+						// await exportThreeObject(await (mn.objCaller.getScene()).scene, 'json', path.join(outputDir, map_config[k].name, `example_${mn.type}.glb.json`))
 						await exportThreeObject(
 							await mn.objCaller.getVehicle(mn.type, mn.subtype).scene,
 							'glb',

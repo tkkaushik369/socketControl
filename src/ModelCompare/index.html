@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/x-icon" href="../client/images/favicon.ico" />
+		<title>socketControl - Model Compare</title>
+		<style>
+			:root {
+				--path-input-height: 24px;
+			}
+
+			html, body {
+				padding: 0;
+				margin: 0;
+				height: 100%;
+				width: 100%;
+			}
+
+			#work {
+				position: relative;
+				height: 100%;
+				width: 100%;
+			}
+
+			#path-input {
+				position: absolute;
+				top: 0;
+				width: 100%;
+				height: var(--path-input-height);
+				padding: 0;
+				margin: 0;
+			}
+			
+			#container {
+				position: absolute;
+				top: var(--path-input-height);
+				width: 100%;
+				height: calc(100% - var(--path-input-height));
+			}
+
+			.slider {
+				position: absolute;
+				cursor: ew-resize;
+
+				width: 40px;
+				height: 40px;
+				background-color: #F32196;
+				opacity: 0.7;
+				border-radius: 50%;
+
+				top: calc(50% - 20px);
+				left: calc(50% - 20px);
+			}
+		</style>
+	</head>
+
+	<body>
+		<div id="work">
+			<input id="path-input" type="text" value="../client/models/generated">
+			<div id="container">
+				<div class="slider"></div>
+			</div>
+		</div>
+		<script type=module src=/ModelCompare/ModelCompare_Web.js></script>
+		<script type="module">
+			fetch('../client/models/MapConfig.json')
+				.then((response) => response.json())
+				.then((data) => {
+					const modelCompareWeb = new window.ModelCompare_Web.default(data);
+				})
+				.catch((error) => console.error('Error fetching JSON:', error))
+		</script>
+	</body>
+</html>

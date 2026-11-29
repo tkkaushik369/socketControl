@@ -1,5 +1,5 @@
 {
-	"$schema": "https://v2-10-0.turborepo.dev/schema.json",
+	"$schema": "https://v2-11-9.turborepo.dev/schema.json",
 	"tasks": {
 		"build:world": {
 			"inputs": [
@@ -81,8 +81,18 @@
 			"dependsOn": ["build:world", "build:worldserver"],
 			"outputs": ["dist/ModelExport/**"]
 		},
+		"build:modelcompare": {
+			"inputs": [
+				"src/ModelCompare/**",
+				"src/webpack.common.base.ts",
+				"src/webpack.prod.base.ts",
+				"src/webpack.common.modelcompare.ts",
+				"src/webpack.prod.modelcompare.ts"
+			],
+			"outputs": ["dist/ModelCompare/**"]
+		},
 		"build_struct": {
-			"dependsOn": ["build:server", "build:client", "build:offline", "build:modelexport"],
+			"dependsOn": ["build:server", "build:client", "build:offline", "build:modelexport", "build:modelcompare"],
 			"outputs": []
 		},
 		"dev": {

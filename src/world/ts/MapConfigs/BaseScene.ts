@@ -10,20 +10,20 @@ export type MeshType = {
 }
 
 export abstract class BaseScene {
-	scene: THREE.Scene
-	sceneAnimations: any[]
+	protected scene: THREE.Scene
+	protected sceneAnimations: any[]
 
-	car: THREE.Mesh
-	carAnimations: any[]
+	protected car: THREE.Mesh
+	protected carAnimations: any[]
 
-	heli: THREE.Mesh
-	heliAnimations: any[]
+	protected heli: THREE.Mesh
+	protected heliAnimations: any[]
 
-	airplane: THREE.Mesh
-	airplaneAnimations: any[]
+	protected airplane: THREE.Mesh
+	protected airplaneAnimations: any[]
 
-	train: THREE.Mesh
-	trainAnimations: any[]
+	protected train: THREE.Mesh
+	protected trainAnimations: any[]
 
 	constructor() {
 		// bind function
@@ -47,13 +47,13 @@ export abstract class BaseScene {
 		this.trainAnimations = []
 	}
 
-	updateMatrix(obj: THREE.Object3D) {
-		obj.traverse((child) => {
-			child.updateMatrix()
-			child.updateMatrixWorld()
+	protected updateMatrix(three_obj: any) {
+		three_obj.traverse((obj: any) => {
+			obj.updateMatrix()
+			obj.updateMatrixWorld(true)
 		})
-		obj.updateMatrix()
-		obj.updateMatrixWorld()
+		three_obj.updateMatrix()
+		three_obj.updateMatrixWorld(true)
 	}
 
 	getScene(): SceneType {

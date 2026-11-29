@@ -465,4 +465,63 @@ export class Utility {
 			scene.add(obj)
 		}
 	}
+
+	// Ensure vertex color attributes are preserved in the JSON export
+	static ensureVertexColorsPreserved(obj: THREE.Mesh, color_update: boolean = false): void {
+		if (obj.isMesh && obj.geometry instanceof THREE.PlaneGeometry) {
+			// Original morphed mesh
+			const sourceGeometry = obj.geometry
+
+			// Create new BufferGeometry
+			const clonedGeometry = new THREE.BufferGeometry()
+
+			// Get current morphed positions
+			const positions = new Float32Array(sourceGeometry.attributes.position.count * 3)
+
+			// Apply morph transformations to cloned vertices
+			const vertex = new THREE.Vector3()
+
+			for (let i = 0; i < sourceGeometry.attributes.position.count; i++) {
+				obj.getVertexPosition(i, vertex)
+
+				positions[i * 3] = vertex.x
+				positions[i * 3 + 1] = vertex.y
+				positions[i * 3 + 2] = vertex.z
+			}
+
+			// Set position attribute
+			clonedGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+
+			// Copy index and UV
+			if (sourceGeometry.index) {
+				clonedGeometry.setIndex(sourceGeometry.index.clone())
+			}
+
+			if (sourceGeometry.attributes.uv) {
+				clonedGeometry.setAttribute('uv', sourceGeometry.attributes.uv.clone())
+			}
+
+			// Recalculate normals
+			clonedGeometry.computeVertexNormals()
+
+			// Create color attribute
+
+			// if (sourceGeometry.attributes.color !== undefined) {
+			if (color_update) {
+				;(sourceGeometry.attributes.color as THREE.BufferAttribute).needsUpdate = true
+				const colors = new Float32Array(positions.length)
+
+				for (let i = 0; i < positions.length / 3; i++) {
+					colors[i * 3] = sourceGeometry.attributes.color.getX(i)
+					colors[i * 3 + 1] = sourceGeometry.attributes.color.getY(i)
+					colors[i * 3 + 2] = sourceGeometry.attributes.color.getZ(i)
+				}
+
+				clonedGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+			}
+
+			sourceGeometry.dispose()
+			;(obj.geometry as THREE.BufferGeometry) = clonedGeometry as THREE.BufferGeometry
+		}
+	}
 }

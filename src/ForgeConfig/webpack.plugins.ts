@@ -49,8 +49,14 @@ if (WEBPACK_USE_BUNDLE) {
 			to: path.join(renderer_client_dirname, 'audios'),
 		},
 		{
-			from: path.resolve(__dirname, '../../src/client/models'),
+			// from: path.resolve(__dirname, '../../src/client/models'),
+			from: '**/*.glb',
+			context: path.resolve(__dirname, '../../src/client/models'),
 			to: path.join(renderer_client_dirname, 'models'),
+			globOptions: {
+				ignore: ['**/*.glb.json'],
+			},
+			noErrorOnMissing: true,
 		}
 	)
 }

@@ -5,14 +5,16 @@ import path from 'path'
 
 export const config_modelexport_common: Configuration = {
 	target: ['node'],
-	entry: './src/ModelExport/ModelExport.ts',
+	entry: {
+			'ModelExport': './src/ModelExport/ModelExport.ts',
+	},
 	output: {
 		library: {
 			// type: 'umd',
 			type: 'global',
-			name: 'ModelExport',
+			// name: 'ModelExport',
 		},
-		filename: 'ModelExport.js',
+		filename: '[name].js',
 		path: path.resolve(__dirname, '../dist/ModelExport'),
 	},
 	externalsPresets: {

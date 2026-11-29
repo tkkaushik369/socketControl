@@ -36,12 +36,22 @@ export const config_client_common: Configuration = {
 					to: path.resolve(__dirname, '../dist/client/images'),
 				},
 				{
-					from: path.resolve(__dirname, './client/models'),
+					// from: path.resolve(__dirname, './client/models'),
+					from: '**/*.glb',
+					context: path.resolve(__dirname, './client/models'),
 					to: path.resolve(__dirname, '../dist/client/models'),
+					globOptions: {
+						ignore: ['**/*.glb.json'],
+					},
+					noErrorOnMissing: true,
 				},
 				{
 					from: path.resolve(__dirname, './client/audios'),
 					to: path.resolve(__dirname, '../dist/client/audios'),
+				},
+				{
+					from: path.resolve(__dirname, './client/fonts'),
+					to: path.resolve(__dirname, '../dist/client/fonts'),
 				},
 			],
 		}),

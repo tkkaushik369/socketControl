@@ -8,6 +8,7 @@ import dev_client from './webpack.dev.client'
 import dev_server from './webpack.dev.server'
 import dev_offline from './webpack.dev.offline'
 import dev_modelexport from './webpack.dev.modelexport'
+import dev_modelcompare from './webpack.dev.modelcompare'
 import electronConfig from './ForgeConfig/webpack.full.electron'
 
 const config: Configuration[] = []
@@ -18,6 +19,7 @@ config.push(dev_client)
 config.push(dev_server)
 config.push(dev_offline)
 config.push(dev_modelexport)
+config.push(dev_modelcompare)
 
 for (let i = 0; i < electronConfig.length; i++) {
 	config.push(merge(config_dev, electronConfig[i]))

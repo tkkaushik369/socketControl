@@ -1,8 +1,10 @@
 import * as THREE from 'three'
-import * as GeometryUtils from 'three/examples/jsm/utils/GeometryUtils'
-import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial'
-import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry'
-import { Line2 } from 'three/examples/jsm/lines/Line2'
+import * as GeometryUtils from 'three/examples/jsm/utils/GeometryUtils.js'
+import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js'
+import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js'
+import { Line2 } from 'three/examples/jsm/lines/Line2.js'
+import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
+import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 // import { GLTFLoader, GLTF } from 'three/examples/jsm/loaders/GLTFLoader'
 // import { Character } from '@World/Characters/Character'
 // import { Idle } from '@World/Characters/CharacterStates/_CharacterStateLibrary'
@@ -114,5 +116,39 @@ export class AttachModels {
 		)
 
 		return particles
+	}
+
+	public static makeLabel(name: string) {
+		const loader = new FontLoader();
+
+		const geometry1 = new TextGeometry(name);
+
+		const material = new THREE.MeshBasicMaterial({
+			color: 0xffffff,
+		});
+
+		const label = new THREE.Mesh(geometry1, material);
+		const font_size = 1;
+
+		loader.load(
+			"../client/fonts/helvetiker_regular.typeface.json",
+			function (font) {
+				const temp_geo = label.geometry;
+				const geometry1 = new TextGeometry(name, {
+					font,
+					size: font_size,
+					depth: 0,
+					curveSegments: 8,
+				});
+				label.geometry = geometry1;
+				temp_geo.dispose();
+				console.log("Font loaded:", font);
+			},
+		);
+
+		const label_grp = new THREE.Group();
+		label_grp.add(label);
+		label.position.set(-((name.length / 2) * font_size), 2, 0);
+		return label_grp;
 	}
 }

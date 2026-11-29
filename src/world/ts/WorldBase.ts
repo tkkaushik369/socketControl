@@ -249,7 +249,7 @@ export abstract class WorldBase {
 	}
 
 	public getGLTF(path: string, callback: Function) {
-		return this.getPATH('client/models/' + path) + (this.isClient ? '' : '.json')
+		return this.getPATH('client/models/' + path) //+ (this.isClient ? '' : '.json')
 	}
 
 	public getJSON(path: string, callback: Function) {
